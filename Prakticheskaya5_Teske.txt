@@ -1,0 +1,65 @@
+// Математическая модель
+// p = 2*(x+y), r — длина старой стены, которую ремонтируем, d = l-r — длина разбора.
+// u — длина стен из разобранного материала, d-u — вывозимый материал.
+// Нового материала требуется p-r-u. Сумма затрат:
+// r*c1 + d*c2 + u*c3 + (d-u)*c6 + (p-r-u)*(c4+c5).
+// Перебираем допустимые r и u, выбираем минимальную сумму.
+// Проверка: пример — 159. Тесты — 338, 280, 168, 203.
+// Все пять результатов совпали.
+
+using System;
+
+namespace dom
+{
+    class Program
+    {
+        static int p, l;
+        static int c1, c2, c3, c4, c5, c6;
+
+        static int Cena(int r, int u)
+        {
+            int d = l - r;
+            int res = r * c1 + d * c2 + u * c3 + (d - u) * c6 + (p - r - u) * (c4 + c5);
+            return res;
+        }
+
+        static void Main()
+        {
+            string[] a = Console.ReadLine().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            int x = Convert.ToInt32(a[0]);
+            int y = Convert.ToInt32(a[1]);
+            l = Convert.ToInt32(a[2]);
+            c1 = Convert.ToInt32(a[3]);
+            c2 = Convert.ToInt32(a[4]);
+            c3 = Convert.ToInt32(a[5]);
+            c4 = Convert.ToInt32(a[6]);
+            c5 = Convert.ToInt32(a[7]);
+            c6 = Convert.ToInt32(a[8]);
+            p = 2 * (x + y);
+            int rmax = Math.Max(x, y);
+            if (l < rmax)
+            {
+                rmax = l;
+            }
+            int min = int.MaxValue;
+            for (int r = 0; r <= rmax; r++)
+            {
+                int umax = l - r;
+                if (p - r < umax)
+                {
+                    umax = p - r;
+                }
+                for (int u = 0; u <= umax; u++)
+                {
+                    int tek = Cena(r, u);
+                    if (tek < min)
+                    {
+                        min = tek;
+                    }
+                }
+            }
+
+            Console.WriteLine(min);
+        }
+    }
+}

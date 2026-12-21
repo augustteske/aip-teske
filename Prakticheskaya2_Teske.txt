@@ -1,0 +1,59 @@
+// Практическая работа 2 «Упаковки молока»: в заголовке методички ошибочно указан №1.
+// Математическая модель
+// S = 2*(xy + xz + yz), V = xyz. Стоимость упаковки C = S*t + V*m.
+// Устраняем стоимость материала t из двух уравнений:
+// m = (S1*C2 - S2*C1)/(S1*V2 - S2*V1). Стоимость литра равна 1000*m.
+// При одинаковой цене сохраняем фирму с меньшим номером.
+// Проверка: пример — 2 4.17. Тесты — 4 0.72; 5 7.50; 1 45.00;
+// 5 77.50; 2 0.06; 48 0.27. Все семь результатов совпали.
+
+using System;
+using System.Globalization;
+
+namespace moloko
+{
+    class Program
+    {
+        static void Main()
+        {
+            int n = Convert.ToInt32(Console.ReadLine());
+            decimal min = decimal.MaxValue;
+            int nom = 0;
+            for (int i = 1; i <= n; i++)
+            {
+                string[] a = Console.ReadLine().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                decimal x1 = Convert.ToDecimal(a[0]);
+                decimal y1 = Convert.ToDecimal(a[1]);
+                decimal z1 = Convert.ToDecimal(a[2]);
+                decimal x2 = Convert.ToDecimal(a[3]);
+                decimal y2 = Convert.ToDecimal(a[4]);
+                decimal z2 = Convert.ToDecimal(a[5]);
+                // В примерах дробные числа записаны через точку.
+                decimal c1 = decimal.Parse(a[6], CultureInfo.InvariantCulture);
+                decimal c2 = decimal.Parse(a[7], CultureInfo.InvariantCulture);
+
+                decimal s1 = 2 * (x1 * y1 + x1 * z1 + y1 * z1);
+                decimal s2 = 2 * (x2 * y2 + x2 * z2 + y2 * z2);
+                decimal v1 = x1 * y1 * z1;
+                decimal v2 = x2 * y2 * z2;
+                decimal d = s1 * v2 - s2 * v1;
+                // В методичке не оговорен случай равных отношений S/V.
+                // При d = 0 однозначно определить цену молока из этих данных нельзя.
+                if (d == 0)
+                {
+                    Console.WriteLine("стоимость определить невозможно");
+                    return;
+                }
+                decimal m = (s1 * c2 - s2 * c1) / d;
+                decimal lit = m * 1000;
+                if (lit < min)
+                {
+                    min = lit;
+                    nom = i;
+                }
+            }
+
+            Console.WriteLine(nom + " " + min.ToString("F2", CultureInfo.InvariantCulture));
+        }
+    }
+}

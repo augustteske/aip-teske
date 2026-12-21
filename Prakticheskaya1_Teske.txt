@@ -1,0 +1,26 @@
+// Математическая модель
+// На i-ю грядку требуется пройти 2*k + 2*l + 2*w + 2*w*i метров, i = 0..n-1.
+// Сумма расстояний: n*(2*k + 2*l + 2*w) + w*n*(n-1).
+// Проверка: пример — 132. Тесты из методички — 87347000, 43000289000000,
+// 1000000050000000000. Все четыре результата совпали.
+
+using System;
+
+namespace gryadki
+{
+    class Program
+    {
+        static void Main()
+        {
+            long n = Convert.ToInt64(Console.ReadLine());
+            string[] v = Console.ReadLine().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            long l = Convert.ToInt64(v[0]);
+            long w = Convert.ToInt64(v[1]);
+            long k = Convert.ToInt64(v[2]);
+            long a = 2 * k + 2 * l + 2 * w;
+            long r = n * a + w * n * (n - 1);
+
+            Console.WriteLine(r);
+        }
+    }
+}

@@ -1,0 +1,36 @@
+// Математическая модель
+// После z переходов число монет равно 2^z*n - (2^z-1)*k.
+// Для нулевого остатка n должен быть кратен 2^z-1, так как 2^z и 2^z-1 взаимно просты.
+// Для каждого z есть maxn/(2^z-1) комбинаций, складываем эти количества.
+// Проверка: пример — 4. Тесты — 4, 49, 1599, 32127, 3213390288.
+// Все шесть результатов совпали.
+
+using System;
+
+namespace chert
+{
+    class Program
+    {
+        static void Main()
+        {
+            long maxn = Convert.ToInt64(Console.ReadLine());
+            long[] st = new long[32];
+            st[0] = 1;
+
+            for (int i = 1; i < st.Length; i++)
+            {
+                st[i] = st[i - 1] * 2;
+            }
+
+            long r = 0;
+            int z = 1;
+            while (st[z] - 1 <= maxn)
+            {
+                r = r + maxn / (st[z] - 1);
+                z++;
+            }
+
+            Console.WriteLine(r);
+        }
+    }
+}

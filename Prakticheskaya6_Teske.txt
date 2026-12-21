@@ -1,0 +1,59 @@
+// Математическая модель
+// sl[i] содержит слово, образованное действием с номером i+1.
+// Если ингредиент — число, подставляем уже сформированное слово sl[nom-1].
+// Соединяем ингредиенты в заданном порядке, добавляем префикс и суффикс действия.
+// Заклинание является словом последнего действия.
+// Проверка: пример — WTDTroottoothTDtearTW.
+// Во всех четырех табличных тестах сформированные заклинания совпали с эталоном.
+
+using System;
+
+namespace zele
+{
+    class Program
+    {
+        static void Main()
+        {
+            string[] sl = new string[100];
+            int n = 0;
+            string s = Console.ReadLine();
+
+            while (s != null && s.Trim() != "")
+            {
+                string[] w = s.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                string res = "";
+                for (int i = 1; i < w.Length; i++)
+                {
+                    if (w[i][0] >= '0' && w[i][0] <= '9')
+                    {
+                        int nom = Convert.ToInt32(w[i]);
+                        res = res + sl[nom - 1];
+                    }
+                    else
+                    {
+                        res = res + w[i];
+                    }
+                }
+                switch (w[0])
+                {
+                    case "MIX":
+                        sl[n] = "MX" + res + "XM";
+                        break;
+                    case "WATER":
+                        sl[n] = "WT" + res + "TW";
+                        break;
+                    case "DUST":
+                        sl[n] = "DT" + res + "TD";
+                        break;
+                    case "FIRE":
+                        sl[n] = "FR" + res + "RF";
+                        break;
+                }
+                n++;
+                s = Console.ReadLine();
+            }
+
+            Console.WriteLine(sl[n - 1]);
+        }
+    }
+}
